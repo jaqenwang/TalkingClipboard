@@ -51,49 +51,66 @@
             // _btnSpeak
             // 
             this._btnSpeak.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this._btnSpeak.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this._btnSpeak.Location = new System.Drawing.Point(12, 211);
+            this._btnSpeak.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(204)))), ((int)(((byte)(113)))));
+            this._btnSpeak.FlatAppearance.BorderSize = 0;
+            this._btnSpeak.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(174)))), ((int)(((byte)(96)))));
+            this._btnSpeak.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(42)))), ((int)(((byte)(189)))), ((int)(((byte)(104)))));
+            this._btnSpeak.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this._btnSpeak.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this._btnSpeak.ForeColor = System.Drawing.Color.White;
+            this._btnSpeak.Location = new System.Drawing.Point(15, 220);
             this._btnSpeak.Name = "_btnSpeak";
-            this._btnSpeak.Size = new System.Drawing.Size(56, 23);
+            this._btnSpeak.Size = new System.Drawing.Size(70, 35);
             this._btnSpeak.TabIndex = 2;
-            this._btnSpeak.Text = "朗读";
-            this._btnSpeak.UseVisualStyleBackColor = true;
+            this._btnSpeak.Text = "▶ 朗读";
+            this._btnSpeak.UseVisualStyleBackColor = false;
             this._btnSpeak.Click += new System.EventHandler(this._btnSpeak_Click);
             // 
             // _btnSaveAsWavFile
             // 
             this._btnSaveAsWavFile.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this._btnSaveAsWavFile.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(77)))), ((int)(((byte)(52)))));
-            this._btnSaveAsWavFile.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this._btnSaveAsWavFile.Location = new System.Drawing.Point(473, 7);
+            this._btnSaveAsWavFile.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(152)))), ((int)(((byte)(219)))));
+            this._btnSaveAsWavFile.FlatAppearance.BorderSize = 0;
+            this._btnSaveAsWavFile.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
+            this._btnSaveAsWavFile.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(140)))), ((int)(((byte)(202)))));
+            this._btnSaveAsWavFile.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this._btnSaveAsWavFile.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this._btnSaveAsWavFile.ForeColor = System.Drawing.Color.White;
+            this._btnSaveAsWavFile.Location = new System.Drawing.Point(473, 8);
             this._btnSaveAsWavFile.Name = "_btnSaveAsWavFile";
-            this._btnSaveAsWavFile.Size = new System.Drawing.Size(121, 23);
+            this._btnSaveAsWavFile.Size = new System.Drawing.Size(121, 32);
             this._btnSaveAsWavFile.TabIndex = 4;
-            this._btnSaveAsWavFile.Text = "保存为MP3文件...";
+            this._btnSaveAsWavFile.Text = "保存为MP3";
             this._btnSaveAsWavFile.UseVisualStyleBackColor = false;
-            this._btnSaveAsWavFile.Visible = false;
             this._btnSaveAsWavFile.Click += new System.EventHandler(this._btnSaveAsWavFile_Click);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(12, 8);
+            this.label1.Font = new System.Drawing.Font("Microsoft YaHei UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(16, 15);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(90, 24);
+            this.label1.Size = new System.Drawing.Size(110, 31);
             this.label1.TabIndex = 0;
-            this.label1.Text = "朗读文字";
+            this.label1.Text = "📝 朗读文字";
             // 
             // _btnStop
             // 
             this._btnStop.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this._btnStop.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this._btnStop.Location = new System.Drawing.Point(72, 211);
+            this._btnStop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(76)))), ((int)(((byte)(60)))));
+            this._btnStop.FlatAppearance.BorderSize = 0;
+            this._btnStop.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(57)))), ((int)(((byte)(43)))));
+            this._btnStop.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(66)))), ((int)(((byte)(50)))));
+            this._btnStop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this._btnStop.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this._btnStop.ForeColor = System.Drawing.Color.White;
+            this._btnStop.Location = new System.Drawing.Point(95, 220);
             this._btnStop.Name = "_btnStop";
-            this._btnStop.Size = new System.Drawing.Size(56, 23);
+            this._btnStop.Size = new System.Drawing.Size(70, 35);
             this._btnStop.TabIndex = 3;
-            this._btnStop.Text = "停止";
-            this._btnStop.UseVisualStyleBackColor = true;
+            this._btnStop.Text = "■ 停止";
+            this._btnStop.UseVisualStyleBackColor = false;
             this._btnStop.Click += new System.EventHandler(this._btnStop_Click);
             // 
             // _comboVoices
@@ -113,11 +130,13 @@
             // 
             this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(349, 216);
+            this.label2.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.label2.ForeColor = System.Drawing.Color.White;
+            this.label2.Location = new System.Drawing.Point(340, 230);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(55, 17);
+            this.label2.Size = new System.Drawing.Size(69, 20);
             this.label2.TabIndex = 6;
-            this.label2.Text = "朗诵者:";
+            this.label2.Text = "🎤 朗诵者";
             // 
             // _knobRate
             // 
@@ -133,22 +152,30 @@
             // 
             this._lblSpeed.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this._lblSpeed.AutoSize = true;
-            this._lblSpeed.Location = new System.Drawing.Point(194, 216);
+            this._lblSpeed.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this._lblSpeed.ForeColor = System.Drawing.Color.White;
+            this._lblSpeed.Location = new System.Drawing.Point(255, 230);
             this._lblSpeed.Name = "_lblSpeed";
-            this._lblSpeed.Size = new System.Drawing.Size(41, 17);
+            this._lblSpeed.Size = new System.Drawing.Size(69, 20);
             this._lblSpeed.TabIndex = 8;
-            this._lblSpeed.Text = "语速:";
+            this._lblSpeed.Text = "⚡ 语速(4)";
             // 
             // _btnPauseRestart
             // 
             this._btnPauseRestart.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this._btnPauseRestart.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this._btnPauseRestart.Location = new System.Drawing.Point(132, 211);
+            this._btnPauseRestart.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(196)))), ((int)(((byte)(15)))));
+            this._btnPauseRestart.FlatAppearance.BorderSize = 0;
+            this._btnPauseRestart.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(172)))), ((int)(((byte)(13)))));
+            this._btnPauseRestart.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(184)))), ((int)(((byte)(14)))));
+            this._btnPauseRestart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this._btnPauseRestart.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this._btnPauseRestart.ForeColor = System.Drawing.Color.White;
+            this._btnPauseRestart.Location = new System.Drawing.Point(175, 220);
             this._btnPauseRestart.Name = "_btnPauseRestart";
-            this._btnPauseRestart.Size = new System.Drawing.Size(56, 23);
+            this._btnPauseRestart.Size = new System.Drawing.Size(70, 35);
             this._btnPauseRestart.TabIndex = 9;
-            this._btnPauseRestart.Text = "暂停";
-            this._btnPauseRestart.UseVisualStyleBackColor = true;
+            this._btnPauseRestart.Text = "⏸ 暂停";
+            this._btnPauseRestart.UseVisualStyleBackColor = false;
             this._btnPauseRestart.Click += new System.EventHandler(this._btnPauseRestart_Click);
             // 
             // _checkDontWatchClipboard
@@ -169,13 +196,15 @@
             this.richText.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.richText.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(207)))), ((int)(((byte)(221)))), ((int)(((byte)(208)))));
-            this.richText.Font = new System.Drawing.Font("Microsoft YaHei", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.richText.Location = new System.Drawing.Point(12, 34);
+            this.richText.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(249)))), ((int)(((byte)(250)))));
+            this.richText.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.richText.Font = new System.Drawing.Font("Microsoft YaHei", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.richText.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
+            this.richText.Location = new System.Drawing.Point(20, 50);
             this.richText.Multiline = true;
             this.richText.Name = "richText";
             this.richText.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.richText.Size = new System.Drawing.Size(582, 171);
+            this.richText.Size = new System.Drawing.Size(566, 155);
             this.richText.TabIndex = 11;
             // 
             // checkBox1
@@ -248,8 +277,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(77)))), ((int)(((byte)(52)))));
-            this.ClientSize = new System.Drawing.Size(606, 248);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
+            this.ClientSize = new System.Drawing.Size(606, 270);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.richText);
             this.Controls.Add(this._checkDontWatchClipboard);
@@ -263,12 +292,12 @@
             this.Controls.Add(this.button1);
             this.Controls.Add(this._btnSaveAsWavFile);
             this.Controls.Add(this._btnSpeak);
-            this.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.MinimumSize = new System.Drawing.Size(384, 287);
+            this.Font = new System.Drawing.Font("Microsoft YaHei UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.MinimumSize = new System.Drawing.Size(450, 310);
             this.Name = "MainFrm";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "话匣子";
+            this.Text = "🎙️ 话匣子 - 智能朗读助手";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainFrm_FormClosing);
             this.Load += new System.EventHandler(this.MainFrm_Load);
             ((System.ComponentModel.ISupportInitialize)(this._knobRate)).EndInit();
