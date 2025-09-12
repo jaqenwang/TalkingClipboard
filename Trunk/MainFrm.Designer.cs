@@ -71,6 +71,7 @@
             this._btnSaveAsWavFile.TabIndex = 4;
             this._btnSaveAsWavFile.Text = "保存为MP3文件...";
             this._btnSaveAsWavFile.UseVisualStyleBackColor = false;
+            this._btnSaveAsWavFile.Visible = false;
             this._btnSaveAsWavFile.Click += new System.EventHandler(this._btnSaveAsWavFile_Click);
             // 
             // label1
@@ -161,6 +162,7 @@
             this._checkDontWatchClipboard.TabIndex = 10;
             this._checkDontWatchClipboard.Text = "停止检测剪切板";
             this._checkDontWatchClipboard.UseVisualStyleBackColor = true;
+            this._checkDontWatchClipboard.Visible = false;
             // 
             // richText
             // 
@@ -186,6 +188,7 @@
             this.checkBox1.TabIndex = 12;
             this.checkBox1.Text = "9";
             this.checkBox1.UseVisualStyleBackColor = true;
+            this.checkBox1.Visible = false;
             this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // groupBox1
@@ -199,6 +202,7 @@
             this.groupBox1.Size = new System.Drawing.Size(106, 30);
             this.groupBox1.TabIndex = 13;
             this.groupBox1.TabStop = false;
+            this.groupBox1.Visible = false;
             // 
             // checkBox3
             // 
@@ -210,6 +214,7 @@
             this.checkBox3.TabIndex = 12;
             this.checkBox3.Text = "18";
             this.checkBox3.UseVisualStyleBackColor = true;
+            this.checkBox3.Visible = false;
             this.checkBox3.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // checkBox2
@@ -222,6 +227,7 @@
             this.checkBox2.TabIndex = 12;
             this.checkBox2.Text = "12";
             this.checkBox2.UseVisualStyleBackColor = true;
+            this.checkBox2.Visible = false;
             this.checkBox2.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // button1
@@ -235,6 +241,7 @@
             this.button1.TabIndex = 4;
             this.button1.Text = "文件...";
             this.button1.UseVisualStyleBackColor = false;
+            this.button1.Visible = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // MainFrm
@@ -293,4 +300,3 @@
         private System.Windows.Forms.Button button1;
     }
 }
-

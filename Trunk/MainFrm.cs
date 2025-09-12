@@ -188,6 +188,15 @@ namespace TalkingClipboard
                         }
                         catch { }
                     }
+                    else if (m.WParam.ToInt32() == 2)
+                    {
+                        // On Ctrl+Alt+Q, trigger stop button
+                        try
+                        {
+                            _btnStop.PerformClick();
+                        }
+                        catch { }
+                    }
                     break;
             }
         }
@@ -221,8 +230,6 @@ namespace TalkingClipboard
             if (_synth.State == SynthesizerState.Speaking)
                 _synth.SpeakAsyncCancelAll();
             _btnSpeak.PerformClick();
-
-            _checkDontWatchClipboard.Checked = true;
         }
 
         private void VoiceSelect(bool isChinese)
@@ -297,6 +304,8 @@ namespace TalkingClipboard
 
             // Register global hotkey Ctrl+Alt+C (id = 1)
             RegisterHotKey(this.Handle, 1, MOD_CONTROL | MOD_ALT, (uint)Keys.C);
+            // Register global hotkey Ctrl+Alt+Q (id = 2)
+            RegisterHotKey(this.Handle, 2, MOD_CONTROL | MOD_ALT, (uint)Keys.Q);
             _loaded = true;
         }
 
@@ -314,8 +323,9 @@ namespace TalkingClipboard
                 _chainedWnd = IntPtr.Zero;
             }
 
-            // Unregister global hotkey (id = 1)
+            // Unregister global hotkeys
             UnregisterHotKey(this.Handle, 1);
+            UnregisterHotKey(this.Handle, 2);
         }
 
         #endregion
@@ -373,7 +383,6 @@ namespace TalkingClipboard
 
         void _synth_SpeakCompleted(object sender, SpeakCompletedEventArgs e)
         {
-            _checkDontWatchClipboard.Checked = false;
            
         }
 
@@ -457,10 +466,6 @@ namespace TalkingClipboard
             sfd.Filter = "MP3 files (*.mp3)|*.mp3|All files (*.*)|*.*";
             if (sfd.ShowDialog() == DialogResult.Cancel)
                 return;
-            
-            _checkDontWatchClipboard.Checked = true;
-
-           
 
             // Save speech as .WAV file
            
@@ -485,12 +490,6 @@ namespace TalkingClipboard
                 _synth.SetOutputToDefaultAudioDevice();
 
                 ConvertToMp3(filename);
-
-                _checkDontWatchClipboard.Invoke(new Action(()=>
-                    {
-                         _checkDontWatchClipboard.Checked = false;
-                    }));
-               
 
                 _isOutoutFile = true;
             }
