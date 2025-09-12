@@ -33,6 +33,50 @@ namespace TalkingClipboard
         [DllImport("user32.dll")]
         public static extern int SendMessage(IntPtr hwnd, int wMsg, IntPtr wParam, IntPtr lParam);
 
+        // Global hotkey support
+        const int WM_HOTKEY = 0x0312;
+        const uint MOD_ALT = 0x0001;
+        const uint MOD_CONTROL = 0x0002;
+
+        [DllImport("user32.dll")]
+        static extern bool RegisterHotKey(IntPtr hWnd, int id, uint fsModifiers, uint vk);
+
+        [DllImport("user32.dll")]
+        static extern bool UnregisterHotKey(IntPtr hWnd, int id);
+
+        // SendInput API for simulating keyboard input
+        [DllImport("user32.dll")]
+        static extern uint SendInput(uint nInputs, INPUT[] pInputs, int cbSize);
+
+        [StructLayout(LayoutKind.Sequential)]
+        struct INPUT
+        {
+            public uint type;
+            public INPUTUNION union;
+        }
+
+        [StructLayout(LayoutKind.Explicit)]
+        struct INPUTUNION
+        {
+            [FieldOffset(0)]
+            public KEYBDINPUT ki;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        struct KEYBDINPUT
+        {
+            public ushort wVk;
+            public ushort wScan;
+            public uint dwFlags;
+            public uint time;
+            public IntPtr dwExtraInfo;
+        }
+
+        const uint INPUT_KEYBOARD = 1;
+        const uint KEYEVENTF_KEYUP = 0x0002;
+        const ushort VK_CONTROL = 0x11;
+        const ushort VK_C = 0x43;
+
         #endregion
 
         #region Constructor
@@ -98,41 +142,52 @@ namespace TalkingClipboard
             switch (m.Msg)
             {
                 case WM_DRAWCLIPBOARD:
-                    // The contents of the clipboard have changed, so load the
-                    // text box and speak its contents.
-                    Trace.WriteLine("WM_DRAWCLIPBOARD handled");
-                    if (_loaded && !_checkDontWatchClipboard.Checked)
-                    {
-                        IDataObject dataObj = Clipboard.GetDataObject();
-
-                        string clipboardText = null;
-
-                        // 优先尝试 UnicodeText（推荐）
-                        if (dataObj.GetDataPresent(DataFormats.UnicodeText))
-                        {
-                            clipboardText = dataObj.GetData(DataFormats.UnicodeText) as string;
-                        }
-                        // 其次尝试 Text（ANSI）
-                        else if (dataObj.GetDataPresent(DataFormats.Text))
-                        {
-                            clipboardText = dataObj.GetData(DataFormats.Text) as string;
-                        }
-
-                        if (!string.IsNullOrEmpty(clipboardText))
-                        {
-                            SpeakText(clipboardText);
-                            Console.WriteLine(clipboardText);
-                        }
-                    }
+                    // Ignore automatic clipboard change trigger; now we only react to global hotkey
                     break;
 
                 case WM_CHANGECBCHAIN:
                     // The chain of clipboard listeners has changed.
                     Trace.WriteLine("WM_CHANGECBCHAIN handled");
-                    if (m.WParam == _chainedWnd)
-                        _chainedWnd = m.LParam;
-                    else
-                        SendMessage(_chainedWnd, m.Msg, m.WParam, m.LParam);
+                    if (_chainedWnd != IntPtr.Zero)
+                    {
+                        if (m.WParam == _chainedWnd)
+                            _chainedWnd = m.LParam;
+                        else
+                            SendMessage(_chainedWnd, m.Msg, m.WParam, m.LParam);
+                    }
+                    break;
+
+                case WM_HOTKEY:
+                    if (m.WParam.ToInt32() == 1)
+                    {
+                        // On Ctrl+Alt+C, first copy selected text, then read clipboard text and speak
+                        try
+                        {
+                            // First copy the currently selected text
+                            CopySelectedText();
+                            
+                            // Then read the clipboard content and speak it
+                            IDataObject dataObj = Clipboard.GetDataObject();
+                            string clipboardText = null;
+                            if (dataObj != null)
+                            {
+                                if (dataObj.GetDataPresent(DataFormats.UnicodeText))
+                                {
+                                    clipboardText = dataObj.GetData(DataFormats.UnicodeText) as string;
+                                }
+                                else if (dataObj.GetDataPresent(DataFormats.Text))
+                                {
+                                    clipboardText = dataObj.GetData(DataFormats.Text) as string;
+                                }
+                            }
+                            if (!string.IsNullOrEmpty(clipboardText))
+                            {
+                                SpeakText(clipboardText);
+                                Console.WriteLine(clipboardText);
+                            }
+                        }
+                        catch { }
+                    }
                     break;
             }
         }
@@ -186,6 +241,46 @@ namespace TalkingClipboard
             }
         }
 
+        /// <summary>
+        /// Copy currently selected text by simulating Ctrl+C key combination
+        /// </summary>
+        private void CopySelectedText()
+        {
+            try
+            {
+                INPUT[] inputs = new INPUT[4];
+
+                // Press Ctrl
+                inputs[0] = new INPUT();
+                inputs[0].union.ki.wVk = VK_CONTROL;
+                inputs[0].union.ki.dwFlags = 0;
+
+                // Press C
+                inputs[1].type = INPUT_KEYBOARD;
+                inputs[1].union.ki.wVk = VK_C;
+                inputs[1].union.ki.dwFlags = 0;
+
+                // Release C
+                inputs[2].type = INPUT_KEYBOARD;
+                inputs[2].union.ki.wVk = VK_C;
+                inputs[2].union.ki.dwFlags = KEYEVENTF_KEYUP;
+
+                // Release Ctrl
+                inputs[3].type = INPUT_KEYBOARD;
+                inputs[3].union.ki.wVk = VK_CONTROL;
+                inputs[3].union.ki.dwFlags = KEYEVENTF_KEYUP;
+
+                SendInput(4, inputs, Marshal.SizeOf(typeof(INPUT)));
+
+                // Wait a short time for the copy operation to complete
+                System.Threading.Thread.Sleep(50);
+            }
+            catch
+            {
+                // If copy fails, continue with existing clipboard content
+            }
+        }
+
         #endregion
 
         #region Form events
@@ -197,8 +292,11 @@ namespace TalkingClipboard
           (object sender,
            EventArgs e)
         {
-            // Start listening for clipboard changes
-            _chainedWnd = SetClipboardViewer(this.Handle);
+            // Optional: stop auto clipboard listening by default (commented out)
+            //_chainedWnd = SetClipboardViewer(this.Handle);
+
+            // Register global hotkey Ctrl+Alt+C (id = 1)
+            RegisterHotKey(this.Handle, 1, MOD_CONTROL | MOD_ALT, (uint)Keys.C);
             _loaded = true;
         }
 
@@ -209,9 +307,15 @@ namespace TalkingClipboard
           (object sender,
            FormClosingEventArgs e)
         {
-            // Stop listening to clipboard changes
-            ChangeClipboardChain(this.Handle, _chainedWnd);
-            _chainedWnd = IntPtr.Zero;
+            // Stop listening to clipboard changes if previously registered
+            if (_chainedWnd != IntPtr.Zero)
+            {
+                ChangeClipboardChain(this.Handle, _chainedWnd);
+                _chainedWnd = IntPtr.Zero;
+            }
+
+            // Unregister global hotkey (id = 1)
+            UnregisterHotKey(this.Handle, 1);
         }
 
         #endregion
