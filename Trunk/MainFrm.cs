@@ -51,7 +51,9 @@ namespace TalkingClipboard
             foreach (InstalledVoice voice in _voices)
                 _comboVoices.Items.Add(voice.VoiceInfo.Name);
 
-            var voiceSelect = _voices.FirstOrDefault(p => p.VoiceInfo.Name == Properties.Settings.Default.Voice);
+            var voiceSelect = _voices.FirstOrDefault(p => p.VoiceInfo.Name.Contains("Huihui"));
+            
+            //voiceSelect = _voices.FirstOrDefault(p => p.VoiceInfo.Name == Properties.Settings.Default.Voice);
 
             if (voiceSelect != null)
             {
@@ -102,11 +104,24 @@ namespace TalkingClipboard
                     if (_loaded && !_checkDontWatchClipboard.Checked)
                     {
                         IDataObject dataObj = Clipboard.GetDataObject();
-                        if (dataObj.GetDataPresent(DataFormats.Text))
+
+                        string clipboardText = null;
+
+                        // 优先尝试 UnicodeText（推荐）
+                        if (dataObj.GetDataPresent(DataFormats.UnicodeText))
                         {
-                            string clipboardText = dataObj.GetData(DataFormats.Text) as string;
-                           // _editText.Text = clipboardText;
+                            clipboardText = dataObj.GetData(DataFormats.UnicodeText) as string;
+                        }
+                        // 其次尝试 Text（ANSI）
+                        else if (dataObj.GetDataPresent(DataFormats.Text))
+                        {
+                            clipboardText = dataObj.GetData(DataFormats.Text) as string;
+                        }
+
+                        if (!string.IsNullOrEmpty(clipboardText))
+                        {
                             SpeakText(clipboardText);
+                            Console.WriteLine(clipboardText);
                         }
                     }
                     break;

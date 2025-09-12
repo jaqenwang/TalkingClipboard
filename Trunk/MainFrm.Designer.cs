@@ -79,7 +79,7 @@
             this.label1.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(12, 8);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(73, 19);
+            this.label1.Size = new System.Drawing.Size(90, 24);
             this.label1.TabIndex = 0;
             this.label1.Text = "朗读文字";
             // 
@@ -104,7 +104,7 @@
             this._comboVoices.FormattingEnabled = true;
             this._comboVoices.Location = new System.Drawing.Point(404, 213);
             this._comboVoices.Name = "_comboVoices";
-            this._comboVoices.Size = new System.Drawing.Size(190, 21);
+            this._comboVoices.Size = new System.Drawing.Size(190, 25);
             this._comboVoices.TabIndex = 5;
             this._comboVoices.SelectionChangeCommitted += new System.EventHandler(this._comboVoices_SelectionChangeCommitted);
             // 
@@ -114,7 +114,7 @@
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(349, 216);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(47, 13);
+            this.label2.Size = new System.Drawing.Size(55, 17);
             this.label2.TabIndex = 6;
             this.label2.Text = "朗诵者:";
             // 
@@ -123,9 +123,9 @@
             this._knobRate.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this._knobRate.Location = new System.Drawing.Point(230, 213);
             this._knobRate.Name = "_knobRate";
-            this._knobRate.Size = new System.Drawing.Size(122, 45);
+            this._knobRate.Size = new System.Drawing.Size(122, 56);
             this._knobRate.TabIndex = 7;
-            this._knobRate.Value = 5;
+            this._knobRate.Value = 7;
             this._knobRate.ValueChanged += new System.EventHandler(this._knobRate_ValueChanged);
             // 
             // _lblSpeed
@@ -134,7 +134,7 @@
             this._lblSpeed.AutoSize = true;
             this._lblSpeed.Location = new System.Drawing.Point(194, 216);
             this._lblSpeed.Name = "_lblSpeed";
-            this._lblSpeed.Size = new System.Drawing.Size(35, 13);
+            this._lblSpeed.Size = new System.Drawing.Size(41, 17);
             this._lblSpeed.TabIndex = 8;
             this._lblSpeed.Text = "语速:";
             // 
@@ -157,7 +157,7 @@
             this._checkDontWatchClipboard.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this._checkDontWatchClipboard.Location = new System.Drawing.Point(99, 7);
             this._checkDontWatchClipboard.Name = "_checkDontWatchClipboard";
-            this._checkDontWatchClipboard.Size = new System.Drawing.Size(138, 23);
+            this._checkDontWatchClipboard.Size = new System.Drawing.Size(169, 28);
             this._checkDontWatchClipboard.TabIndex = 10;
             this._checkDontWatchClipboard.Text = "停止检测剪切板";
             this._checkDontWatchClipboard.UseVisualStyleBackColor = true;
@@ -182,7 +182,7 @@
             this.checkBox1.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.checkBox1.Location = new System.Drawing.Point(2, 12);
             this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(30, 17);
+            this.checkBox1.Size = new System.Drawing.Size(36, 21);
             this.checkBox1.TabIndex = 12;
             this.checkBox1.Text = "9";
             this.checkBox1.UseVisualStyleBackColor = true;
@@ -206,7 +206,7 @@
             this.checkBox3.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.checkBox3.Location = new System.Drawing.Point(67, 12);
             this.checkBox3.Name = "checkBox3";
-            this.checkBox3.Size = new System.Drawing.Size(36, 17);
+            this.checkBox3.Size = new System.Drawing.Size(44, 21);
             this.checkBox3.TabIndex = 12;
             this.checkBox3.Text = "18";
             this.checkBox3.UseVisualStyleBackColor = true;
@@ -218,7 +218,7 @@
             this.checkBox2.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.checkBox2.Location = new System.Drawing.Point(31, 12);
             this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(36, 17);
+            this.checkBox2.Size = new System.Drawing.Size(44, 21);
             this.checkBox2.TabIndex = 12;
             this.checkBox2.Text = "12";
             this.checkBox2.UseVisualStyleBackColor = true;
@@ -239,7 +239,7 @@
             // 
             // MainFrm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(77)))), ((int)(((byte)(52)))));
             this.ClientSize = new System.Drawing.Size(606, 248);
