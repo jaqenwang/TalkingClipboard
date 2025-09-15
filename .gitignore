@@ -1,3 +1,4 @@
+Trunk/.vs/*
 Trunk/.vs/TalkingClipboard/CopilotIndices/17.14.794.21998/CodeChunks.db
 Trunk/.vs/TalkingClipboard/CopilotIndices/17.14.794.21998/CodeChunks.db-shm
 Trunk/.vs/TalkingClipboard/CopilotIndices/17.14.794.21998/CodeChunks.db-wal
@@ -6,6 +7,7 @@ Trunk/.vs/TalkingClipboard/CopilotIndices/17.14.794.21998/SemanticSymbols.db-shm
 Trunk/.vs/TalkingClipboard/CopilotIndices/17.14.794.21998/SemanticSymbols.db-wal
 Trunk/.vs/TalkingClipboard/FileContentIndex/c81f268e-4d8b-49fa-8b62-ddf8b5638de0.vsidx
 Trunk/.vs/TalkingClipboard/v17/.suo
+Trunk/bin/*
 Trunk/bin/Debug/LAME/lame.exe
 Trunk/bin/Debug/LAME/lame_enc.dll
 Trunk/bin/Debug/LAME/LGPL.txt
@@ -27,3 +29,23 @@ Trunk/obj/Debug/TempPE/Properties.Resources.Designer.cs.dll
 Trunk/.vs/TalkingClipboard/FileContentIndex/d368c562-5d80-4291-8c77-708eb6eee059.vsidx
 Trunk/.vs/TalkingClipboard/FileContentIndex/c7d25789-cb6d-431c-81e2-fe3d1fbdda08.vsidx
 Trunk/.vs/TalkingClipboard/FileContentIndex/26f81d0b-55be-474e-afd5-52ddc9f7be25.vsidx
+Trunk/obj/Debug/.NETFramework,Version=v4.7.2.AssemblyAttributes.cs
+Trunk/obj/Debug/TalkingC.997420C9.Up2Date
+Trunk/obj/Debug/TalkingClipboard.NativeInput.resources
+Trunk/obj/x64/Debug/.NETFramework,Version=v4.7.2.AssemblyAttributes.cs
+Trunk/obj/x64/Debug/DesignTimeResolveAssemblyReferences.cache
+Trunk/obj/x64/Debug/DesignTimeResolveAssemblyReferencesInput.cache
+Trunk/obj/x64/Debug/TalkingC.997420C9.Up2Date
+Trunk/obj/x64/Debug/TalkingClipboard.csproj.AssemblyReference.cache
+Trunk/obj/x64/Debug/TalkingClipboard.csproj.CoreCompileInputs.cache
+Trunk/obj/x64/Debug/TalkingClipboard.csproj.FileListAbsolute.txt
+Trunk/obj/x64/Debug/TalkingClipboard.csproj.GenerateResource.cache
+Trunk/obj/x64/Debug/TalkingClipboard.exe
+Trunk/obj/x64/Debug/TalkingClipboard.NativeInput.resources
+Trunk/obj/x64/Debug/TalkingClipboard.pdb
+Trunk/obj/x64/Debug/TalkingClipboard.Properties.Resources.resources
+Trunk/obj/x64/Debug/TempPE/Properties.Resources.Designer.cs.dll
+Trunk/packages/UIDeskAutomation.Automation3.0.1.7.8/.signature.p7s
+Trunk/packages/UIDeskAutomation.Automation3.0.1.7.8/images/uideskautomation.png
+Trunk/packages/UIDeskAutomation.Automation3.0.1.7.8/lib/UIDeskAutomation.dll
+Trunk/packages/UIDeskAutomation.Automation3.0.1.7.8/UIDeskAutomation.Automation3.0.1.7.8.nupkg
