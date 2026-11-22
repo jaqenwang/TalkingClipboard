@@ -55,7 +55,31 @@
       <DependentUpon>MainFrm.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
+    <Compile Include="SpeechText.cs" />
+    <Compile Include="Services\AppIcon.cs" />
+    <Compile Include="Services\AutoStartHelper.cs" />
+    <Compile Include="Services\SingleInstanceHelper.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UI\AboutDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\ColorScheme.cs" />
+    <Compile Include="UI\DisplayFormatter.cs" />
+    <Compile Include="UI\ModernButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\RoundedPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\SettingsPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\SpeechHighlight.cs" />
+    <Compile Include="UI\ModernTextBox.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\ThemeManager.cs" />
+    <Compile Include="UI\ThemeManagerTests.cs" />
     <EmbeddedResource Include="MainFrm.resx">
       <DependentUpon>MainFrm.cs</DependentUpon>
     </EmbeddedResource>

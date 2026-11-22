@@ -1,0 +1,12 @@
+C:\git\TalkingClipboard\Trunk\obj\Debug\TalkingClipboard.MainFrm.resources
+C:\git\TalkingClipboard\Trunk\obj\Debug\TalkingClipboard.Properties.Resources.resources
+C:\git\TalkingClipboard\Trunk\obj\Debug\TalkingClipboard.csproj.GenerateResource.cache
+C:\git\TalkingClipboard\Trunk\bin\Debug\LAME\lame.exe
+C:\git\TalkingClipboard\Trunk\bin\Debug\LAME\lame_enc.dll
+C:\git\TalkingClipboard\Trunk\bin\Debug\LAME\LGPL.txt
+C:\git\TalkingClipboard\Trunk\bin\Debug\TalkingClipboard.exe.config
+C:\git\TalkingClipboard\Trunk\bin\Debug\TalkingClipboard.exe
+C:\git\TalkingClipboard\Trunk\bin\Debug\TalkingClipboard.pdb
+C:\git\TalkingClipboard\Trunk\obj\Debug\TalkingClipboard.csprojResolveAssemblyReference.cache
+C:\git\TalkingClipboard\Trunk\obj\Debug\TalkingClipboard.exe
+C:\git\TalkingClipboard\Trunk\obj\Debug\TalkingClipboard.pdb
