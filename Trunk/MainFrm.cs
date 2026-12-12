@@ -117,6 +117,9 @@ namespace TalkingClipboard
 
         #endregion
 
+        /// <summary>音量 &gt; 100% 时启用的增强播放通道；≤ 100% 时完全不使用</summary>
+        private BoostPlayback _boost;
+
         #region Constructor / lifecycle
 
         /// <summary>无参构造供 VS 窗体设计器使用</summary>
@@ -128,6 +131,7 @@ namespace TalkingClipboard
             _startHidden = startHidden;
 
             InitializeComponent();
+            _boost = new BoostPlayback(BoostProgress, BoostCompleted);
             // 「更多」菜单与托盘菜单共用同一套随主题动态取色的配色表
             _moreMenu.Renderer = new ToolStripProfessionalRenderer(new TrayColorTable());
             this.Disposed += MainFrm_Disposed;
@@ -163,6 +167,9 @@ namespace TalkingClipboard
                 _synth.SpeakAsyncCancelAll();
                 _synth.Dispose();
             }
+            catch { }
+
+            try { if (_boost != null) _boost.Dispose(); }
             catch { }
 
             try
@@ -356,8 +363,7 @@ namespace TalkingClipboard
             if (keyData == Keys.Escape)
             {
                 if (_settingsPopupShown) { HideSettingsPopup(); return true; }
-                if (_synth.State == SynthesizerState.Speaking ||
-                    _synth.State == SynthesizerState.Paused)
+                if (CurrentPlayState != PlayState.Ready)
                 {
                     Stop();
                     return true;
@@ -536,6 +542,63 @@ namespace TalkingClipboard
 
         #region Speech
 
+        private enum PlayState { Ready, Speaking, Paused }
+
+        /// <summary>把「实时朗读」与「增强播放」两条链路的状态收敛成一处判断</summary>
+        private PlayState CurrentPlayState
+        {
+            get
+            {
+                if (_boost != null)
+                {
+                    if (_boost.IsPaused) return PlayState.Paused;
+                    if (_boost.IsPlaying) return PlayState.Speaking;
+                }
+                if (_synth == null) return PlayState.Ready;
+                if (_synth.State == SynthesizerState.Paused) return PlayState.Paused;
+                if (_synth.State == SynthesizerState.Speaking) return PlayState.Speaking;
+                return PlayState.Ready;
+            }
+        }
+
+        /// <summary>
+        /// 增强通道没有 SAPI 的逐词进度事件，改用播放时间比例推进高亮。
+        /// 仍走 SpeechHighlight，滚动位置与光标不会被抢，文字不会抖动。
+        /// </summary>
+        private void BoostProgress(double progress)
+        {
+            if (_isExporting || IsDisposed || !_speakingMainText || _currentSpeech == null) return;
+
+            string t = _currentSpeech.Text;
+            if (string.IsNullOrEmpty(t)) return;
+
+            int pos = (int)(progress * t.Length);
+            if (pos < 0) pos = 0;
+            if (pos >= t.Length) pos = t.Length - 1;
+
+            // 高亮到下一个标点 / 空白为止，最多 12 字，读起来像「当前这一小句」
+            int len = 1;
+            for (int i = pos; i < t.Length && i < pos + 12; i++)
+            {
+                len = i - pos + 1;
+                if (char.IsWhiteSpace(t[i]) || char.IsPunctuation(t[i])) break;
+            }
+
+            int originalPos, originalLen;
+            _currentSpeech.MapRange(pos, len, out originalPos, out originalLen);
+            Highlight(originalPos, originalLen);
+        }
+
+        private void BoostCompleted()
+        {
+            if (IsDisposed) return;
+            ClearHighlight();
+            if (!_speakingMainText) return;      // 试听结束不改动状态栏
+            _speakingMainText = false;
+            _btnPauseRestart.Text = "⏸ 暂停";
+            SetStatus("朗读完成 · 就绪", StatusKind.Success);
+        }
+
         private void WireSynthEvents()
         {
             if (_eventsWired) return;
@@ -580,14 +643,40 @@ namespace TalkingClipboard
             ClearHighlight();
             _currentSpeech = BuildSpeechText(text);
             _speakingMainText = true;
-            _synth.SpeakAsyncCancelAll();
-            _synth.SpeakAsync(_currentSpeech.Text);
+
+            // 音量 0~100 走原来的实时朗读；>100 时先合成再做采样点增益
+            int volume = _knobVolume.Value;
+            bool boosted = false;
+            if (volume > 100)
+            {
+                // 整段预合成会短暂占用 UI 线程，长文本时先给个提示
+                SetStatus("正在生成增强语音…", StatusKind.Busy);
+                Application.DoEvents();
+                _synth.SpeakAsyncCancelAll();
+                VoiceItem vi = _comboVoices.SelectedItem as VoiceItem;
+                _boost.Configure(vi == null ? null : vi.Name, 2 * (_knobRate.Value - 5));
+                boosted = _boost.Start(_currentSpeech.Text, volume / 100.0);
+                if (!boosted) _boost.Stop();       // 增强通道不可用时静默回退
+            }
+            else
+            {
+                _boost.Stop();
+            }
+
+            if (!boosted)
+            {
+                _synth.SpeakAsyncCancelAll();
+                _synth.SpeakAsync(_currentSpeech.Text);
+            }
             _btnPauseRestart.Text = "⏸ 暂停";
 
             string joined = (_currentSpeech.JoinedLineBreaks > 0)
                 ? " · 已合并 " + _currentSpeech.JoinedLineBreaks + " 处排版换行"
                 : "";
-            SetStatus("正在朗读…" + joined + " · Ctrl+Alt+C 可重新朗读", StatusKind.Playing);
+            string boostNote = boosted
+                ? " · 音量增强 " + (volume / 100.0).ToString("0.0") + "×"
+                : "";
+            SetStatus("正在朗读…" + joined + boostNote + " · Ctrl+Alt+C 可重新朗读", StatusKind.Playing);
         }
 
         /// <summary>
@@ -614,6 +703,7 @@ namespace TalkingClipboard
 
         private void Stop()
         {
+            _boost.Stop();
             if (_synth.State == SynthesizerState.Paused) _synth.Resume();
             _synth.SpeakAsyncCancelAll();
             _speakingMainText = false;
@@ -624,15 +714,22 @@ namespace TalkingClipboard
 
         private void _btnPauseRestart_Click(object sender, EventArgs e)
         {
-            if (_synth.State == SynthesizerState.Speaking)
+            TogglePause();
+        }
+
+        /// <summary>暂停 / 继续，按钮与托盘菜单共用，两条播放链路统一判断</summary>
+        private void TogglePause()
+        {
+            PlayState st = CurrentPlayState;
+            if (st == PlayState.Speaking)
             {
-                _synth.Pause();
+                if (_boost.IsPlaying) _boost.Pause(); else _synth.Pause();
                 _btnPauseRestart.Text = "▶ 恢复";
                 SetStatus("已暂停", StatusKind.Info);
             }
-            else if (_synth.State == SynthesizerState.Paused)
+            else if (st == PlayState.Paused)
             {
-                _synth.Resume();
+                if (_boost.IsPaused) _boost.Resume(); else _synth.Resume();
                 _btnPauseRestart.Text = "⏸ 暂停";
                 SetStatus("正在朗读…", StatusKind.Playing);
             }
@@ -656,7 +753,21 @@ namespace TalkingClipboard
             ClearHighlight();
             _speakingMainText = false;   // 试听内容不在文本区里，不能拿它的进度去高亮
             _currentSpeech = null;
-            _synth.SpeakAsync(sample);
+
+            int volume = _knobVolume.Value;
+            bool boosted = false;
+            if (volume > 100)
+            {
+                _boost.Configure(item.Name, 2 * (_knobRate.Value - 5));
+                boosted = _boost.Start(sample, volume / 100.0);
+                if (!boosted) _boost.Stop();
+            }
+            else
+            {
+                _boost.Stop();
+            }
+
+            if (!boosted) _synth.SpeakAsync(sample);
             SetStatus("正在试听：" + item.Name, StatusKind.Playing);
         }
 
@@ -908,7 +1019,8 @@ namespace TalkingClipboard
 
         private void _knobVolume_ValueChanged(object sender, EventArgs e)
         {
-            _synth.Volume = _knobVolume.Value;
+            // 0~100 直接调节引擎；101~200 引擎保持满音量，由 BoostPlayback 在合成后放大
+            _synth.Volume = Math.Min(100, _knobVolume.Value);
             _lblVolumeValue.Text = _knobVolume.Value + "%";
             Properties.Settings.Default.Volume = _knobVolume.Value;
             ScheduleSave();
@@ -1042,12 +1154,26 @@ namespace TalkingClipboard
                 Application.DoEvents();
 
                 // 停掉可能正在进行的朗读，但不改状态栏（保持「正在生成」提示）
+                _boost.Stop();
                 if (_synth.State == SynthesizerState.Paused) _synth.Resume();
                 _synth.SpeakAsyncCancelAll();
                 ClearHighlight();
                 _synth.SetOutputToWaveFile(wavPath);
                 _synth.Speak(text);                       // 同步写入 WAV（不经过扬声器）
                 _synth.SetOutputToDefaultAudioDevice();
+                // 部分 SAPI 实现切换输出目标后会重置参数，这里显式恢复
+                _synth.Volume = Math.Min(100, _knobVolume.Value);
+
+                // 导出的音频与实时朗读使用同一套增益，避免「听着响、导出却很小」
+                if (_knobVolume.Value > 100)
+                {
+                    try
+                    {
+                        byte[] wav = File.ReadAllBytes(wavPath);
+                        File.WriteAllBytes(wavPath, WavGain.Apply(wav, _knobVolume.Value / 100.0));
+                    }
+                    catch { }
+                }
 
                 string lame = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "LAME", "lame.exe");
                 if (!File.Exists(lame))
@@ -1170,24 +1296,13 @@ namespace TalkingClipboard
             if (_trayAutoStart != null) _trayAutoStart.Checked = AutoStartHelper.IsEnabled();
             if (_traySpeak != null) _traySpeak.Enabled = !string.IsNullOrWhiteSpace(richText.Text);
             if (_trayPause != null)
-                _trayPause.Text = (_synth.State == SynthesizerState.Paused)
+                _trayPause.Text = (CurrentPlayState == PlayState.Paused)
                     ? "▶ 继续朗读" : "⏸ 暂停 / 继续";
         }
 
         private void TogglePauseFromTray()
         {
-            if (_synth.State == SynthesizerState.Speaking)
-            {
-                _synth.Pause();
-                _btnPauseRestart.Text = "▶ 恢复";
-                SetStatus("已暂停", StatusKind.Info);
-            }
-            else if (_synth.State == SynthesizerState.Paused)
-            {
-                _synth.Resume();
-                _btnPauseRestart.Text = "⏸ 暂停";
-                SetStatus("正在朗读…", StatusKind.Playing);
-            }
+            TogglePause();
         }
 
         private void ApplyAutoStartFromTray()
@@ -1384,12 +1499,12 @@ namespace TalkingClipboard
             _knobRate.Value = rate;
 
             int volume = s.Volume;
-            if (volume < 0 || volume > 100) volume = 100;
+            if (volume < 0 || volume > 200) volume = 100;   // 101~200 为增强区
             _knobVolume.Value = volume;
 
             // 即使 Value 恰好等于设计器默认值（不会触发 ValueChanged），也要把设置真正应用到引擎
             _synth.Rate = 2 * (_knobRate.Value - 5);
-            _synth.Volume = _knobVolume.Value;
+            _synth.Volume = Math.Min(100, _knobVolume.Value);   // 引擎上限 100，超出部分交给增益
             _lblRateValue.Text = (_synth.Rate > 0 ? "+" : "") + _synth.Rate;
             _lblVolumeValue.Text = _knobVolume.Value + "%";
 

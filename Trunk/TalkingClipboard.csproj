@@ -58,7 +58,9 @@
     <Compile Include="SpeechText.cs" />
     <Compile Include="Services\AppIcon.cs" />
     <Compile Include="Services\AutoStartHelper.cs" />
+    <Compile Include="Services\BoostPlayback.cs" />
     <Compile Include="Services\SingleInstanceHelper.cs" />
+    <Compile Include="Services\WavGain.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="UI\AboutDialog.cs">
       <SubType>Form</SubType>

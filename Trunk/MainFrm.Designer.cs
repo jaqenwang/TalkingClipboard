@@ -600,13 +600,14 @@
             this._knobVolume.AutoSize = false;
             this._knobVolume.BackColor = System.Drawing.Color.White;
             this._knobVolume.Location = new System.Drawing.Point(58, 236);
-            this._knobVolume.Maximum = 100;
+            this._knobVolume.Maximum = 200;
             this._knobVolume.Minimum = 0;
             this._knobVolume.Name = "_knobVolume";
             this._knobVolume.Size = new System.Drawing.Size(160, 30);
             this._knobVolume.TabIndex = 14;
             this._knobVolume.TickStyle = System.Windows.Forms.TickStyle.None;
             this._knobVolume.Value = 100;
+            this._toolTips.SetToolTip(this._knobVolume, "100% 是语音引擎上限；继续往右会对合成音频做数字放大（最高 2 倍，自动防削波）");
             this._knobVolume.ValueChanged += new System.EventHandler(this._knobVolume_ValueChanged);
 
             this._lblVolumeValue.AutoSize = true;
